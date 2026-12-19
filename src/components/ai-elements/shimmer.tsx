@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import type { MotionProps } from "motion/react";
 import { motion } from "motion/react";
-import type { CSSProperties, ElementType, JSX } from "react";
+import type { ElementType, JSX } from "react";
 import { memo, useMemo } from "react";
 
 type MotionHTMLProps = MotionProps & Record<string, unknown>;
@@ -15,11 +15,11 @@ const motionComponentCache = new Map<
 >();
 
 const getMotionComponent = (element: keyof JSX.IntrinsicElements) => {
-  let component = motionComponentCache.get(element);
-  if (!component) {
-    component = motion.create(element);
-    motionComponentCache.set(element, component);
-  }
+  const cachedComponent = motionComponentCache.get(element);
+  if (cachedComponent) return cachedComponent;
+
+  const component = motion.create(element);
+  motionComponentCache.set(element, component);
   return component;
 };
 
@@ -61,7 +61,7 @@ const ShimmerComponent = ({
           "--spread": `${dynamicSpread}px`,
           backgroundImage:
             "var(--bg), linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground))",
-        } as CSSProperties
+        } as NonNullable<MotionProps["style"]>
       }
       transition={{
         duration,
