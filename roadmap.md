@@ -1,5 +1,6 @@
 # MindBridge roadmap
 
+- Give Home, Daily check-in, Small pause, and Get support their own responsive pages and URLs instead of keeping every option on one screen.
 - Save 1–5 mood, optional sleep and optional event notes in this browser; show recent trends and let users Panic Wipe guest data.
 - Build separate browser-only conversations with stable URLs and restore their history.
 - Add the under-18 guardian-consent gate after the user chooses the verification method.
